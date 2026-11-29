@@ -1,0 +1,8 @@
+{
+  "test_ap": 0.6916775883013078,
+  "saved_test_ap": 0.6916775883013078,
+  "test_customers": 4326,
+  "repeats": 30,
+  "random_state": 42,
+  "scoring": "average_precision"
+}

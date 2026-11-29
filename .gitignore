@@ -18,3 +18,15 @@ data/exports/sales_lines.csv
 tmp/
 validation/*.log
 validation/*preview*/
+
+# Regenerable study inputs and user-level intermediate outputs
+outputs/**/inputs/
+outputs/**/implementation/
+outputs/**/first_anchor_assignments.csv
+outputs/**/matched_customer_product.csv
+data/exports/extension/snapshot_*.csv
+data/exports/extension/test_predictions.csv
+data/exports/extension/customer_windows.csv
+data/exports/extension/rfm_customers.csv
+data/exports/extension/future_repurchase_candidates.csv
+data/exports/extension/maintenance_candidates*.csv

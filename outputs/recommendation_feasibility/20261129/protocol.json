@@ -1,0 +1,84 @@
+{
+  "created_at": "2026-11-29T19:28:56.654712+08:00",
+  "research_type": "Retrospective time stability and experiment planning; all history previously inspected",
+  "periods": {
+    "discovery": [
+      "2009-12-01",
+      "2011-07-01"
+    ],
+    "selection": [
+      "2011-07-01",
+      "2011-10-01"
+    ],
+    "review": [
+      "2011-10-01",
+      "2011-12-01"
+    ]
+  },
+  "ordinary_cap": 4008.5903,
+  "cap_note": "Inherited full-history amount threshold; descriptive sensitivity, not historical decision-time proof",
+  "discovery": {
+    "joint_min": 50,
+    "active_joint_months_min": 6,
+    "anchor_orders_min": 100,
+    "lift_min": 1.2
+  },
+  "selection": {
+    "joint_min": 10,
+    "active_joint_months_min": 3,
+    "anchor_orders_min": 30,
+    "lift_min": 1.2,
+    "ordinary_joint_min": 10,
+    "ordinary_lift_min": 1.2
+  },
+  "review_usage": "Describe frozen candidate results only; do not prune/rerank from review results",
+  "selection_rank": "Greedy maximum incremental distinct identified buyers with at least one final A-without-B basket in selection period; ties: marginal anchor buyers, ordinary joint orders, joint orders, codes",
+  "constraints": {
+    "max_pairs": 20,
+    "one_recommendation_per_anchor": true,
+    "no_reverse_pair_duplicate": true,
+    "stop_when_no_incremental_opportunity_buyers": true
+  },
+  "coverage_sizes": [
+    1,
+    5,
+    10,
+    20
+  ],
+  "original_pair": [
+    "22386",
+    "85099B"
+  ],
+  "baseline_proxy": "B in earliest completed order containing any selected A, per identified user, per period; ties timestamp then order key then frozen pair priority",
+  "opportunity_proxy": "Distinct identified buyers with any completed order containing A without B; not cart eligibility, not verified incremental demand",
+  "statistical_plan": {
+    "alpha": 0.05,
+    "power": 0.8,
+    "relative_mde": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "traffic_share": [
+      0.1,
+      0.5,
+      1.0
+    ],
+    "assumed_control_rates": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "recruitment_days": [
+      28,
+      56
+    ],
+    "horizon_note": "Recruitment only; add up to 24h conversion followup and 14d refund followup"
+  },
+  "limits": [
+    "No cart exposure/abandonment/inventory data",
+    "No online uplift measured",
+    "Final-basket counts are not eligibility counts",
+    "Coverage windows reset per period; not indefinitely renewable new users"
+  ]
+}

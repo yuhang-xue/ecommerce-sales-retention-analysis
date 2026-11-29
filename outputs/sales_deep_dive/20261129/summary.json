@@ -1,0 +1,85 @@
+{
+  "threshold": 4008.5903,
+  "decompositions": [
+    {
+      "scope": "ordinary",
+      "base_amount": 1127499.412,
+      "current_amount": 1089135.62,
+      "delta": -38363.792000000016,
+      "price": -17732.85726176875,
+      "quantity": -268058.80273823126,
+      "entry": 359882.93,
+      "exit": -112455.062,
+      "common_skus": 2107,
+      "current_only_skus": 718,
+      "base_only_skus": 895,
+      "unit_value_base": 1.8834819995823764,
+      "unit_value_current": 1.7658842833169848,
+      "common_unit_value_base": 1.8766153439417552,
+      "common_unit_value_current": 1.689285418109629,
+      "common_base_amount_share": 0.9002615337949285,
+      "common_current_amount_share": 0.6695701404017986,
+      "within_common_price": -0.046899807773501834,
+      "within_common_mix": -0.14043011805862468,
+      "current_only_composition": 0.0765988652073557,
+      "base_only_removal": -0.0068666556406211665
+    },
+    {
+      "scope": "all",
+      "base_amount": 1435680.1220000002,
+      "current_amount": 1457745.53,
+      "delta": 22065.407999999938,
+      "price": -67.9239211624199,
+      "quantity": -333354.23607883754,
+      "entry": 485823.67,
+      "exit": -130336.10199999998,
+      "common_skus": 2180,
+      "current_only_skus": 754,
+      "base_only_skus": 843,
+      "unit_value_base": 1.9732997073752705,
+      "unit_value_current": 1.943448222994286,
+      "common_unit_value_base": 1.9607709131329518,
+      "common_unit_value_current": 1.8431383280329363,
+      "common_base_amount_share": 0.9092164751724547,
+      "common_current_amount_share": 0.6667294393967375,
+      "within_common_price": -0.011294402662330371,
+      "within_common_mix": -0.10633818243768499,
+      "current_only_composition": 0.10030989496134968,
+      "base_only_removal": -0.012528794242318675
+    }
+  ],
+  "matched_pairs": {
+    "pairs": 4543,
+    "base_amount": 150708.52,
+    "current_amount": 141093.79,
+    "price_effect": 1787.129290452372,
+    "quantity_effect": -11401.859290452372,
+    "base_known_coverage": 0.14733656621083177,
+    "current_known_coverage": 0.1409231869806094
+  },
+  "concentration": {
+    "declining_skus": 2384,
+    "growing_skus": 1315,
+    "gross_decline": 493419.922,
+    "gross_growth": 455056.13,
+    "top10_decline": 42995.16,
+    "top10_gross_decline_share": 0.08713705726701486,
+    "common_customer_count": 685,
+    "current_large_only_customers": 0,
+    "base_large_only_customers": 1
+  },
+  "customer_followup": {
+    "base_only_customers": 917,
+    "base_only_bought_sep_oct": 307,
+    "base_only_bought_2011": 569
+  },
+  "checks": 98,
+  "limitations": [
+    "descriptive decomposition, not causal",
+    "unit value within SKU may reflect discounts, customer/quantity mix or changed SKU meaning",
+    "period-only SKU/customer is not proven new/discontinued/churned",
+    "ordinary is amount-defined, not verified retail",
+    "only full-population signed net is interpretable; cancellations cannot reliably inherit original-order size",
+    "post-hoc diagnosis; no independent experiment or business outcome"
+  ]
+}

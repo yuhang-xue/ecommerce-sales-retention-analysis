@@ -1,0 +1,5 @@
+group,customers,base_amount,current_amount,delta,frequency_effect,aov_effect
+base_only,917.0,416684.371,0.0,-416684.371,0.0,0.0
+both_months,685.0,606201.691,534346.91,-71854.781,-76487.67007191169,4632.88907191169
+current_only,972.0,0.0,466863.7,466863.7,0.0,0.0
+unknown_id,,104613.35,87925.01,-16688.34000000001,0.0,0.0

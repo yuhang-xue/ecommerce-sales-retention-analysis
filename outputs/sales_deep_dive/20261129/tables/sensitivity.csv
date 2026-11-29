@@ -1,0 +1,16 @@
+scenario,base_amount,current_amount,delta,growth,definition
+all_orders,1435680.122,1457745.53,22065.408000000054,0.015369306617731393,All positive merchandise orders
+cap_q975,950302.122,937765.09,-12537.032000000007,-0.013192680211651653,Exclude whole orders above GBP 2239.58675; same cap in both periods
+cap_original_q99,1127499.412,1089135.62,-38363.7919999999,-0.034025553886497195,Exclude whole orders above GBP 4008.5903; same cap in both periods
+cap_q995,1202645.662,1236160.2,33514.53799999994,0.02786734202679897,Exclude whole orders above GBP 5689.583099; same cap in both periods
+cap_fixed_3000,1027146.992,988509.54,-38637.45199999993,-0.037616283064576095,Exclude whole orders above GBP 3000; same cap in both periods
+cap_fixed_5000,1181079.002,1182482.89,1403.8879999998026,0.0011886486827912268,Exclude whole orders above GBP 5000; same cap in both periods
+ordinary_without_pooled_top1_customers,1112139.962,1067164.89,-44975.07200000016,-0.04044011863319785,Remove same known customers ranked by combined two-month ordinary amount; unknown retained
+ordinary_without_top1_orders_each_month,1123490.822,1085172.77,-38318.05199999991,-0.034106243904856726,Remove largest ordinary orders separately in each month
+ordinary_without_pooled_top5_customers,1087152.042,1025537.06,-61614.98199999984,-0.056675588712181146,Remove same known customers ranked by combined two-month ordinary amount; unknown retained
+ordinary_without_top5_orders_each_month,1107889.812,1069378.89,-38510.92200000002,-0.03476060668026071,Remove largest ordinary orders separately in each month
+ordinary_without_pooled_top10_customers,1053412.302,1001472.58,-51939.72199999995,-0.04930616616246808,Remove same known customers ranked by combined two-month ordinary amount; unknown retained
+ordinary_without_top10_orders_each_month,1089633.952,1049955.68,-39678.27200000011,-0.03641431319864019,Remove largest ordinary orders separately in each month
+diagnostic_without_largest1_customer_declines,1119820.612,1089135.62,-30684.991999999853,-0.027401703157791002,Outcome-selected diagnostic only; not a robustness claim
+diagnostic_without_largest5_customer_declines,1093583.282,1086224.16,-7359.121999999974,-0.006729365857295555,Outcome-selected diagnostic only; not a robustness claim
+diagnostic_without_largest10_customer_declines,1067117.982,1081220.36,14102.378000000026,0.013215387837031134,Outcome-selected diagnostic only; not a robustness claim

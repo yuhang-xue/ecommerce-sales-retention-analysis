@@ -1,0 +1,14 @@
+check,passed
+amount_reconciles_2010-11-01,True
+orders_reconcile_2010-11-01,True
+identity_reconciles_2010-11-01ordinary,True
+identity_reconciles_2010-11-01large,True
+amount_reconciles_2011-11-01,True
+orders_reconcile_2011-11-01,True
+identity_reconciles_2011-11-01ordinary,True
+identity_reconciles_2011-11-01large,True
+decomposition_reconciles,True
+cohort_counts_reconcile_2010,True
+cohort_counts_reconcile_2011,True
+matched_months,True
+lookback_windows_complete,True

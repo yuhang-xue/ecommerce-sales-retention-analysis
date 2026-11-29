@@ -1,0 +1,17 @@
+{
+  "threshold": 4008.5903,
+  "ordinary_order_contributions": {
+    "orders": 4935.2091217475245,
+    "aov": -43299.001121747424
+  },
+  "ordinary_orders_growth": 0.004462625511342466,
+  "ordinary_aov_growth": -0.03831718415430985,
+  "ordinary_units_per_order_growth": 0.025725349087277305,
+  "ordinary_realized_unit_value_growth": -0.06243633668464388,
+  "monthly_cohorts_higher": 7,
+  "pooled_month_weights_rates": {
+    "2010": 0.20555281987863722,
+    "2011": 0.2265310173039017
+  },
+  "pooled_month_weights_difference_pp": 2.0978197425264495
+}

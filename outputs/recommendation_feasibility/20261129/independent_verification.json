@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "checks": 40,
+  "source": "clean database read-only SQL",
+  "coverage": "All 1/5/10/20-pair review packages, full and ordinary scopes"
+}

@@ -1,82 +1,58 @@
-# 电商销售波动与用户复购分析
+# 电商销售诊断、客户复购与推荐实验设计
 
-已完成实施方案第1-10节的分析与文档交付。使用UCI Online Retail II公开历史数据，完成质量核查、DuckDB SQL建模、销售变化分解、复购队列、敏感性分析与8页报告。**Tableau看板已制作，在线发布尚未确认。**
+基于 **UCI Online Retail II的106.7万行公开历史交易**，判断整体销售增长是否掩盖商品和客户购买走弱，并评估客户筛选与商品推荐试验的可行性。SQL / Python / DuckDB / Tableau / scikit-learn。
 
-## 先看结果
+**当前版本：2026-11-29。完成历史离线分析、推荐候选筛选与A/B测试设计；未开展线上推荐实验，未证明运营增量。**
 
-- [PDF报告（8页，含封面与目录）](reports/电商销售波动与复购分析报告.pdf)／[可编辑Markdown报告](reports/电商销售波动与复购分析报告.md)
-- [原方案与执行状态](数据分析作品_电商销售波动与复购分析.md)
-- [数据质量报告](docs/数据质量报告.md)、[指标字典](docs/指标字典.md)、[专题与方法](docs/专题选择与方法说明.md)
-- [图表追溯](docs/图表与数据追溯.md)、[任务验收](docs/任务验收文档.md)
-- [简历与面试材料](docs/简历与面试材料.md)、[扩展边界与后续清单](docs/扩展边界与后续清单.md)
+## 先看什么
 
-2011年11月相比2010年11月，商品正向金额增长1.54%，已识别客户金额下降1.70%；排除最高约1%大额订单后，全量同比变为-3.40%。这是描述性分析，不能据此断言业务原因或已实现运营收益。
+- [销售深入诊断报告](outputs/sales_deep_dive/20261129/销售深入诊断报告.md)：价格、销量、商品结构、客户变化及敏感性。
+- [商品推荐候选与实验可行性](outputs/recommendation_feasibility/20261129/商品推荐候选与实验可行性报告.md)：20组候选、去重覆盖、54种样本规划情景及埋点设计。
+- [五模块完整报告](reports/电商销售波动与复购分析报告.md)：销售、复购、商品、取消冲减与预测。销售及推荐的最新解释以上述新增报告为准。
+- [简历数字与证据](docs/简历数字与证据_20261129.md)：对应38,700笔、约75%、685位、7.19万英镑、2.77个百分点与1,726位客户。
+- [复现与发布范围](docs/复现与发布范围_20261129.md)：区分阅读、聚合核验和重跑。
 
-## 从原始数据完整复现
+## 三项核心发现
 
-要求Python 3.13（本次实测版本见 `validation/run_manifest.json`）。使用虚拟环境，不需要PostgreSQL服务、Excel或Tableau。以下在项目根目录执行：
+### 销售均价下降不能直接解释为普遍降价
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-# 首次克隆后下载官方原始数据（约46 MB）
-curl -fL 'https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip' -o data/raw/online_retail_ii.zip
-python scripts/verify_source.py
-python scripts/run_all.py
-```
+2011年11月商品正向金额同比增长1.54%。按原4,008.5903英镑订单金额界限筛选后，同比下降3.40%；将界限放宽至5,000英镑后转为增长0.12%，因此不能泛称“零售全面下滑”。
 
-完整运行会重新提取官方XLSX，重建派生表、CSV、图表、PDF和数据分析文档；原始文件不变。约1分钟至数分钟，取决于磁盘与机器；首次依赖安装另计。生成结果覆盖派生目录中的同名文件，不重复追加记录。不要在DuckDB写入时同时运行另一份流水线。
+在原界限内，两期共同商品平均件单价降幅的 **74.96%来自销量结构项**。它不是单价下降了75%，也不是销售下降75%由该因素解释。共同商品销量变化的金额贡献为−26.81万英镑，单价变化贡献为−1.77万英镑，商品进出贡献抵消部分下降。
 
-报告需要中文TrueType字体。macOS默认使用 `/System/Library/Fonts/Supplemental/Songti.ttc`。其他系统安装支持中文的TTF字体，设置后运行：
+![销售分解与敏感性](outputs/sales_deep_dive/20261129/figures/sales_diagnosis.png)
 
-```bash
-export RETAIL_CJK_FONT='/path/to/chinese-font.ttf'
-python scripts/run_all.py
-```
+### 共同客户购买减少，需要核查而不能直接认定流失
 
-字体环境变量仅影响报告排版，分析数据不依赖系统中文字体。图表与PDF在本机已渲染检查；其他系统仍应检查字体显示。
+两年11月均有普通订单的 **685位客户**，金额减少 **71,854.78英镑**。逐客户拆解后，订单次数项为−76,487.67英镑，客单价项为+4,632.89英镑。917位本年11月没有普通订单的客户中，307位在此前9—10月仍有购买，不应把当月未购买直接当成流失。
 
-入口执行顺序：
+复购预测中，逻辑回归Top10%名单命中率85.68%，RFM为82.91%，差2.77个百分点；AP差值为0.0077，95%配对区间跨0。区间检验针对AP，不是Top10%命中率差；尚未支持稳定的模型优势，也不证明触达产生增量。
 
-1. `scripts/build_analysis.py --reextract`：核对工作簿SHA-256、读取XML原值、建立DuckDB，执行SQL 01-03。
-2. `scripts/analyze.py`：执行SQL 04-05，导出指标／贡献／队列，进行独立复算与敏感性检查。
-3. `scripts/make_report.py`：用导出结果生成图表、8页PDF与Markdown报告。
-4. `scripts/write_project_docs.py`：生成质量报告、指标字典、方法、追溯与面试材料。
+### 多商品搭配扩大历史覆盖，但尚不能证明短期实验可行
 
-每一步均可独立运行，前置产物须先生成。详细日志在 `validation/run.log`，代码与输出哈希在 `validation/run_manifest.json`。验收状态文件保留本次人工检查记录，不由流水线自动把看板或真人演示标为通过。
+早期发现搭配，2011年7—9月筛选并冻结20组，10—11月只描述后续表现。原单组历史入口买家139人，新20组覆盖 **1,726位不同买家**；逐组相加会得到4,029次买家归属。覆盖增加来自统计范围扩大，不是推荐带来的新增客户。
 
-## GitHub仓库内容
+20组中19组在后期剔除大额订单后仍满足至少10次共购、lift≥1.2。候选仍需审核商品互补性及可售状态。最终成交购物篮无法还原首次推荐触发，不能充当实验基线；已给出用户固定分组、成交主指标、支付/退款护栏和真实资格日志要求。
 
-仓库保留分析代码、SQL、汇总数据、报告、图表和核查结果。原始ZIP/XLSX、大型派生数据库、逐行明细和临时文件不纳入Git，可按上述步骤下载并重建。
+![覆盖去重与时间稳定性](outputs/recommendation_feasibility/20261129/figures/recommendation_review.png)
 
-Tableau工作簿：[`电商经营概览.twbx.twb`](电商经营概览.twbx.twb)。该文件为TWB工作簿定义，不是包含数据的TWBX打包文件；打开后需重新连接本地生成的CSV数据。`outputs/`中的图片是设计预览，不代表已发布的在线看板。
+## 代码和结果入口
 
-## 结果位置
-
-| 路径 | 内容 |
+| 任务 | 入口 |
 | --- | --- |
-| `data/raw/` | 官方ZIP、原始XLSX、来源清单、官方快照 |
-| `data/processed/raw_lines.csv` | 全部原始XML字符串值与来源行号，可重新生成 |
-| `data/processed/retail.duckdb` | raw_lines、clean_lines、order_summary、customer_month、metric_month等派生表 |
-| `data/exports/` | 月度指标、质量、分组贡献、因素贡献、复购、敏感性及分析摘要 |
-| `data/exports/sales_lines.csv` | 后续看板可用的有效商品正向明细；包含不完整尾月，需按字典筛选 |
-| `sql/` | 分层建模、月指标／窗口函数、质量、贡献和独立对账SQL |
-| `validation/` | 检查结果、异常样例、候选匹配、独立环境复现结果和PDF预览 |
-| `reports/` | 8页PDF、Markdown和PNG图表 |
+| 原始提取、清洗与基础分析 | `scripts/build_analysis.py`、`scripts/analyze.py`、`sql/` |
+| 五模块扩展与独立复算 | `scripts/extend_analysis.py`、`scripts/validate_extension.py` |
+| 销售深入诊断 | `scripts/extract_sales_deep_dive.py`、`scripts/analyze_sales_deep_dive.py` |
+| 推荐候选、覆盖及实验规划 | `scripts/extract_recommendation_study.py`、`scripts/analyze_recommendation_study.py` |
+| 推荐覆盖独立SQL核验 | `scripts/verify_recommendation_study.py` |
+| 无原始数据的公开结果核验 | `python3 scripts/verify_public_evidence.py` |
 
-同源派生表不等于企业多系统数据整合。客户数不可跨月直接相加；明细、月汇总与队列表不能随意连接。具体粒度和空值规则见指标字典。
+详细命令见[复现说明](docs/复现与发布范围_20261129.md)。原`run_all.py`仍是早期基础流程，不会自动执行新增模块；不要将它的成功误认为全部扩展已重跑。旧[PDF](reports/电商销售波动与复购分析报告.pdf)保留为早期历史版本，不包含本次新增结果。
 
-## 数据与分析版本
+Tableau：[本地工作簿定义](电商经营概览.twbx.twb)。它是TWB定义而非打包数据，需连接本地重建CSV；未确认在线发布，新增研究结果未自动同步到该工作簿。
 
-主口径保留有效商品正向交易，排除22,523条证实的跨表副本；保留表内重复并做敏感性。完整月窗口为2009-12至2011-11。所有原始记录均可追溯，原始文件不改写。报告文字针对v1的11月同比专题，脚本会检查核心范围和金额，避免换配置后静默沿用旧结论；改专题需同步更新报告文字与验收。
+## 来源、口径和边界
 
-来源校验可单独运行 `python scripts/verify_source.py`。这会更新来源清单的核验时间和下载阶段说明，不等于完整分析重跑；若作为新数据版本使用，须重新执行完整流水线。
+Chen, D. (2012). *Online Retail II*. [UCI DOI](https://doi.org/10.24432/C5CG6D)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。[来源记录](data/数据来源与下载记录.md) · [指标字典](docs/指标字典.md)。
 
-本次独立虚拟环境从复制的原始文件重跑，并按导出文件哈希比较，结果见 `validation/reproducibility.json`。自动分析检查见 `validation/checks.csv`；具体通过数以当前文件为准。
-
-## 来源与许可
-
-Chen, D. (2012). *Online Retail II* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D.
-
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。[下载记录](data/数据来源与下载记录.md)保留官方来源与哈希；派生数据处理规则见[口径变更记录](docs/口径变更记录.md)。
+分析覆盖2009-12至2011-11的24个完整月。净额为交易记录代数结果，不等于会计营收或利润。缺失客户ID不等于游客；同款成交单价受交易条件与客群构成影响，不能排除所有降价因素。分析为描述性历史研究，不是因果识别或真实业务部署。原始工作簿、数据库、逐笔预测和实验用户明细不随本次更新发布，可从官方数据重建。

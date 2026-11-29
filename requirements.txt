@@ -6,3 +6,5 @@ reportlab==5.1.0
 Pillow==13.0.0
 pypdf==6.21.4
 PyMuPDF==2.1
+scikit-learn==1.9.1
+scipy==1.18.1

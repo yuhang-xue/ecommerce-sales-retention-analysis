@@ -1,0 +1,5 @@
+frequency_group,aov_group,customers,amount,orders,median_recency
+high_frequency,high_aov,1430,6325382.901,9377,27.36111111111111
+high_frequency,low_aov,1312,1276684.561,6698,31.413888888888888
+low_frequency,high_aov,717,511612.651,717,96.38541666666667
+low_frequency,low_aov,834,134156.11,834,153.30868055555555

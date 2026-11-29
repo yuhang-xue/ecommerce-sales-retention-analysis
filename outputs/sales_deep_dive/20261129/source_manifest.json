@@ -1,0 +1,25 @@
+{
+  "created_at": "2026-11-29T18:56:24.556993+08:00",
+  "database": "data/processed/retail.duckdb",
+  "database_sha256": "ebf4a21206911fd8c9b9adc4dcbf05558ed0e50963d5fe8e2b2ee56f51599c4e",
+  "threshold": 4008.5903,
+  "duckdb": "2.0.0",
+  "source_database_unchanged": true,
+  "scope": "Existing audited clean database; no raw workbook re-extraction",
+  "inputs": {
+    "orders.csv": "c4446bd744ac401154e775586bbebb1d05f0c0d579ec548b0d75aab5ce5b6eac",
+    "._orders.csv": "33d72162fc9753dcdb397c512d2616113aff0c90949cf81ab485807dae8ecb87",
+    "product_month.csv": "b17ed624655065fc96b3f46ba5db9bb4fa09c0dc39611a2b913a832b171ac898",
+    "._product_month.csv": "33d72162fc9753dcdb397c512d2616113aff0c90949cf81ab485807dae8ecb87",
+    "november_lines.csv": "cf232ce17e7ad0f2b9f474eaf6558a5a246f78d276101f6f8902b6562e800119",
+    "._november_lines.csv": "33d72162fc9753dcdb397c512d2616113aff0c90949cf81ab485807dae8ecb87",
+    "signed_month.csv": "8a08260fff3c460ccfb1e17425f3b118a5ad01be3bfdbbb7734c70c0d9412b67",
+    "._signed_month.csv": "33d72162fc9753dcdb397c512d2616113aff0c90949cf81ab485807dae8ecb87",
+    "sql_product_bridge.csv": "d2bce665b50b62dd30c87ed7accd86987df6bccebc8561921d48c16e048adcec",
+    "._sql_product_bridge.csv": "33d72162fc9753dcdb397c512d2616113aff0c90949cf81ab485807dae8ecb87",
+    "thresholds.csv": "ade50339077c8a3ffdf4765b66ea79d0a7730ac64e34567f61f561b54135fabe",
+    "._thresholds.csv": "33d72162fc9753dcdb397c512d2616113aff0c90949cf81ab485807dae8ecb87",
+    "reference_sensitivity.csv": "dc41e556363d86911215b6191498b9b97c303aefbce380374c0884683946d35a",
+    "._reference_sensitivity.csv": "33d72162fc9753dcdb397c512d2616113aff0c90949cf81ab485807dae8ecb87"
+  }
+}

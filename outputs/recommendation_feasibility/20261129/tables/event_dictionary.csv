@@ -1,0 +1,8 @@
+event,when,required_fields,validation
+cart_candidate_evaluated,每次购物车变更后评估候选,"event_id,event_time,received_time,user_id,cart_id,rule_version,anchor_sku,target_sku,anchor_present,target_absent,stock_ok,priority,eligible",两组同规则计算；保留不合格原因；不根据支付结果回填资格
+experiment_enrolled,用户首次合格并进入实验抽样时,"experiment_id,user_id,assigned_at,arm,hash_version,traffic_share,trigger_event_id,cart_id,pair_id,rule_version",experiment_id+user_id唯一；分组与入口组合冻结；未曝光者仍留在分母
+recommendation_exposed,推荐卡实际展示,"event_id,user_id,cart_id,pair_id,assigned_arm,render_success,event_time",仅实验组展示推荐卡；漏展示单独监控，不移出实验组
+recommendation_clicked,点击或加购操作,"event_id,user_id,cart_id,pair_id,action,event_time",过程指标；点击不得成为主指标分母
+order_paid,支付成功,"order_id,user_id,cart_id,paid_at,currency,gross_merchandise_amount,sku_quantities",通过原触发购物车归因；24小时窗口；两款实际在支付明细中均存在
+refund_or_cancel,取消或退款状态变化,"event_id,original_order_id,status,event_time,refund_amount",以原订单关联；部分与全额退款都计订单事件，按订单去重；随访满14天
+assignment_quality,每日质量汇总,"date,arm,eligible_users,enrolled_users,duplicate_users,missing_trigger_links,missing_order_links,late_events",检查1:1分组比例、串组、漏报、迟到与时间顺序；不可把质量异常当业务效果

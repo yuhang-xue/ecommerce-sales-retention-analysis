@@ -1,0 +1,1 @@
+本目录是2026-11-29本地运行的公开结果快照。原始输入、逐笔分组明细和实现重复副本未发布，可用scripts/中入口重建。source_manifest.json中的数据库路径已改为仓库相对路径；输入哈希保留。历史verification记录不是本次从原始工作簿重跑。公开文件哈希见仓库publication_manifest.json。

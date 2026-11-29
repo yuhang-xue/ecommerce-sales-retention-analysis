@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-29",
+  "analysis_replay": {
+    "sales_deep_dive": {
+      "replayed_tables": 25,
+      "exact_csv_match": true,
+      "checks": 98
+    },
+    "recommendation_feasibility": {
+      "replayed_tables": 10,
+      "exact_csv_match": true,
+      "checks": 56
+    }
+  },
+  "independent_sql_checks": 40,
+  "raw_workbook_reextracted": false,
+  "model_retrained": false,
+  "entry_links_checked": true,
+  "source_syntax_checked": true,
+  "publication": "new adapters and aggregate evidence; old PDF is historical"
+}

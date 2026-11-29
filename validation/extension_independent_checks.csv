@@ -1,0 +1,15 @@
+check,passed
+fixed_windows_sql_counts,True
+independent_labels_train,True
+independent_features_train,True
+independent_labels_validation,True
+independent_features_validation,True
+independent_labels_test,True
+independent_features_test,True
+independent_signed_amount,True
+topk_recency,True
+topk_rfm,True
+topk_logistic,True
+topk_hist_gradient_boosting,True
+independent_net_amount,True
+independent_net_list,True

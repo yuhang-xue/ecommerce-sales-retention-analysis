@@ -1,0 +1,45 @@
+{
+  "generated_at": "2026-11-16T19:45:22.985309+08:00",
+  "analysis_end_exclusive": "2011-12-01",
+  "threshold": 4008.5903,
+  "maintenance_amount_q75": 1573.2,
+  "maintenance_amount_net_q75": 1544.44,
+  "maintenance_candidates_net": 106,
+  "maintenance_recency_days": 90,
+  "association_min_joint": 30,
+  "association_min_support": 0.002,
+  "association_min_lift": 1.2,
+  "frequency_median": 2.0,
+  "aov_median": 292.05833333333334,
+  "selected_model": "logistic",
+  "selection_metric": "validation average precision; final test not used for selection",
+  "feature_columns": [
+    "orders",
+    "amount",
+    "aov",
+    "active_days",
+    "recency",
+    "tenure",
+    "orders_30",
+    "orders_90",
+    "amount_90",
+    "products",
+    "mean_gap"
+  ],
+  "feature_window_days": 365,
+  "label_days": 60,
+  "split_dates": {
+    "train": "2010-12-01",
+    "validation": "2011-04-01",
+    "test": "2011-08-01",
+    "historical_scoring": "2011-12-01"
+  },
+  "customers_can_repeat_across_time": true,
+  "models_parameters": {
+    "logistic": "Pipeline(steps=[('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(C=1, max_iter=2000, random_state=42))])",
+    "hist_gradient_boosting": "HistGradientBoostingClassifier(l2_regularization=5, learning_rate=0.06,\n                               max_iter=150, max_leaf_nodes=15,\n                               random_state=42)"
+  },
+  "checks_passed": 38,
+  "python": "3.13.17",
+  "sklearn": "1.9.1"
+}

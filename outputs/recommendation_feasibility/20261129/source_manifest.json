@@ -1,0 +1,14 @@
+{
+  "database": "data/processed/retail.duckdb",
+  "sha256": "ebf4a21206911fd8c9b9adc4dcbf05558ed0e50963d5fe8e2b2ee56f51599c4e",
+  "unchanged": true,
+  "duckdb": "2.0.0",
+  "protocol_sha256": "ee449e9fe5ce200d612245dc1e98577783c06efa04ad9f86ceca3ec7837db8d6",
+  "inputs": {
+    "orders.csv": "462cf8791798f7cbe916e1a4301b06b8f096793dcd151c2b6878c5ab13019f68",
+    "baskets.csv.gz": "fcd51e5ffd877c4ed4a822667d8773feea6580ebc54c3a651c91c239dbec526e",
+    "products.csv": "8be797f2ed9a77368ee914f61ebb76509ed0772ad2aad96d0a2102b78f295911",
+    "discovery_pairs.csv": "ca4dfd3df8d345909ad6c760920424e2227f5581f3ccd0162ff8b103471a0567",
+    "sql_original_pair.csv": "9d60348328505077fb8cdefe2cacee25d210120078e954f76c65827d514e76b3"
+  }
+}

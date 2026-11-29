@@ -1,0 +1,2 @@
+comparison,metric,replicates,delta,ci_low,ci_high
+logistic minus rfm,average_precision,300,0.007717074074648944,-0.0014900588443243267,0.016174915432360076

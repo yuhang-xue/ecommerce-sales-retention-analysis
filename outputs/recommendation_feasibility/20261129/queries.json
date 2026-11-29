@@ -1,0 +1,7 @@
+{
+  "orders.csv": "SELECT * FROM order_summary WHERE order_ts>='2009-12-01' AND order_ts<'2011-12-01' ORDER BY order_ts,order_key",
+  "baskets.csv.gz": "SELECT DISTINCT order_key,stock_code FROM purchase_lines WHERE invoice_ts>='2009-12-01' AND invoice_ts<'2011-12-01' ORDER BY order_key,stock_code",
+  "products.csv": "SELECT stock_code,min(Description) description FROM purchase_lines WHERE invoice_ts<'2011-12-01' GROUP BY 1 ORDER BY 1",
+  "discovery_pairs.csv": "WITH b AS (SELECT DISTINCT p.order_key,p.stock_code,o.month FROM purchase_lines p JOIN order_summary o USING(order_key)\n WHERE o.order_ts>='2009-12-01' AND o.order_ts<'2011-07-01')\n SELECT x.stock_code a,y.stock_code b,count(*) joint,count(DISTINCT x.month) active_months\n FROM b x JOIN b y ON x.order_key=y.order_key AND x.stock_code<y.stock_code\n GROUP BY 1,2 HAVING count(*)>=50 AND count(DISTINCT x.month)>=6 ORDER BY 1,2",
+  "sql_original_pair.csv": "WITH x AS (\n SELECT o.order_key,o.order_ts,o.customer_id,bool_or(p.stock_code='85099B') has_b\n FROM order_summary o JOIN purchase_lines p USING(order_key)\n WHERE o.order_ts>='2009-12-01' AND o.order_ts<'2011-12-01'\n GROUP BY 1,2,3 HAVING bool_or(p.stock_code='22386')),\n ranked AS(SELECT *,row_number() OVER(PARTITION BY customer_id ORDER BY order_ts,order_key) rn FROM x)\n SELECT count(*) anchor_orders,count_if(has_b) joint_orders,\n count_if(customer_id IS NOT NULL AND rn=1) users,\n count_if(customer_id IS NOT NULL AND rn=1 AND has_b) first_both FROM ranked"
+}

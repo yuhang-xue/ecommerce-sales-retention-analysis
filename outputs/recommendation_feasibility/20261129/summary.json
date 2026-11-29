@@ -1,0 +1,19 @@
+{
+  "discovery_unordered_pairs": 61004,
+  "directed_audited": 122008,
+  "eligible_directed": 43183,
+  "selected": 20,
+  "review_ordinary_joint_ge10": 19,
+  "review_ordinary_lift_ge12": 20,
+  "review_ordinary_both": 19,
+  "available_packages": [
+    "original_pair",
+    "top_1",
+    "top_5",
+    "top_10",
+    "top_20"
+  ],
+  "checks": 56,
+  "protocol_sha256": "ee449e9fe5ce200d612245dc1e98577783c06efa04ad9f86ceca3ec7837db8d6",
+  "frozen_sha256": "3ab3a26dd2ec26994b1f593113da3a3a63c9e9960d2169cf61c3c252e02073b5"
+}
